@@ -8,6 +8,10 @@ The authorized training exercise examined service-account ticket exposure, disab
 | Directory delegation | A low-privilege identity had a write relationship to another account | Confirm the effective ACL after removing the unnecessary delegation |
 | Preauthentication | One lab account permitted an authentication response without preauthentication | Verify the corrected account policy and documented exceptions |
 
+![BloodHound graph showing the owned PENTEST account with a GenericWrite edge over the JACK_EXEC account](image.png)
+
+The delegated write path from the directory review: the owned `PENTEST@HACKSMARTER.HSM` principal holds `GenericWrite` over `JACK_EXEC@HACKSMARTER.HSM`. That relationship is what lets a low-privilege account influence a higher-value one, so the retest is to confirm the effective ACL once the unnecessary delegation is removed.
+
 Separate discovery, password recovery, authentication, and privilege in the evidence log. Record the principal, target, timestamps, and relevant directory or authentication events for each claim. Keep original lab artifacts in a private evidence store.
 
 This public report summarizes the lab observations. The current files omit credential values and ticket material. Earlier revisions and screenshots require separate review.
